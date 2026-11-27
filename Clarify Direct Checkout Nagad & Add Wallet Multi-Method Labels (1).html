@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIF S TOP UP — EA Sports FC Mobile Official Top-Up Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Hind Siliguri', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Cinzel', 'Plus Jakarta Sans', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            storeBg: '#F8FAFC',
+            storeSurface: '#FFFFFF',
+            storeInk: '#0F172A',
+            storeMuted: '#475569',
+            storeEmerald: '#059669',
+            storeGold: '#B45309',
+          },
+          boxShadow: {
+            storeCard: '0 8px 28px -12px rgba(15, 23, 42, 0.08), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
+            storeFloat: '0 18px 40px -14px rgba(15, 23, 42, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.07), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(15, 23, 42, 0.05), transparent 45%);
+    }
+
+    .store-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.08), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .store-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-600/15 selection:text-emerald-900">
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top White Official Store Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-900 text-amber-300 flex items-center justify-center font-display font-extrabold text-sm sm:text-base shadow-sm group-hover:bg-slate-800 transition-colors">
+          SF
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-sm sm:text-lg tracking-wide text-slate-900">SIF S TOP UP</span>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              FC Mobile Store
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">EA Sports FC Mobile • অফিসিয়াল স্টাইল UID টপ-আপ</p>
+        </div>
+      </a>
+
+      <!-- Top Right Navigation & Prominent Login / Sign Up -->
+      <nav class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          type="button"
+          onclick="openWalletModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition-all active:scale-95"
+        >
+          <span>ওয়ালেট</span>
+          <span class="font-mono font-extrabold text-slate-900" id="header-wallet-pill">৳0</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openStatusModal()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold transition-all"
+        >
+          <span>অর্ডার ট্র্যাক</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openCodeModal()"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold transition-all"
+        >
+          <span>কোড</span>
+        </button>
+
+        <div id="header-guest-auth-group" class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="openAuthModal('login')"
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold transition-all active:scale-95"
+          >
+            লগইন
+          </button>
+          <button
+            type="button"
+            onclick="openAuthModal('signup')"
+            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-xs active:scale-95"
+          >
+            সাইন আপ
+          </button>
+        </div>
+
+        <div id="header-user-auth-group" class="hidden items-center gap-2">
+          <button
+            type="button"
+            onclick="openAuthModal('login')"
+            class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold transition-all"
+          >
+            <span id="header-auth-name">মেম্বার</span>
+          </button>
+          <button
+            type="button"
+            onclick="handleLogout()"
+            class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition-all"
+          >
+            লগআউট
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-16">
+    <!-- Clean White Official Store Hero & Prominent Account Action Strip -->
+    <section class="store-card rounded-3xl p-6 sm:p-8 mb-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span>EA Sports FC Mobile • এক্সক্লুসিভ স্টোর</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
+            SIF S TOP UP — FC MOBILE STORE
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+            সহজ, পরিচ্ছন্ন ও দ্রুত <strong class="text-slate-900">FC Points</strong>, <strong class="text-emerald-700">Silver</strong> এবং <strong class="text-amber-800">FC Tokens / Passes</strong> টপ-আপ। <strong class="text-rose-700">সরাসরি চেকআউট — নগদ (Direct Checkout — Nagad)</strong> দিয়ে সরাসরি অর্ডার করুন অথবা <strong class="text-emerald-700">অ্যাড মানি / অ্যাড ওয়ালেট (Add Wallet)</strong> থেকে বিকাশ (bKash), নগদ (Nagad), উপায় (Upay) বা রকেট (Rocket) ব্যবহার করে ওয়ালেট ব্যালেন্স থেকে টপ-আপ কিনুন।
+          </p>
+
+          <!-- Prominent Visible Sign Up, Login & Add Wallet Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2" style="gap: 12px;">
+            <button
+              type="button"
+              onclick="openAuthModal('signup')"
+              class="px-5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
+            >
+              সাইন আপ করুন (Sign Up)
+            </button>
+
+            <button
+              type="button"
+              onclick="openAuthModal('login')"
+              class="px-5 py-2.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-sm font-bold transition-all active:scale-95"
+            >
+              লগইন করুন (Login)
+            </button>
+
+            <button
+              type="button"
+              onclick="openWalletModal()"
+              class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
+            >
+              + অ্যাড ওয়ালেট (Add Wallet)
+            </button>
+
+            <a
+              href="#packages-section"
+              class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs sm:text-sm font-bold transition-all"
+            >
+              প্যাকেজ তালিকা (15)
+            </a>
+          </div>
+        </div>
+
+        <!-- Store Info Summary Box -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/90 p-5 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-200/80 pb-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">ডেলিভারি সময়</p>
+                <p class="font-bold text-base text-slate-900 mt-0.5">১–২ মিনিট (সর্বোচ্চ ৫ মিনিট)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                Active
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-white border border-slate-200/80">
+                <p class="text-[11px] text-slate-500">ওয়ালেট ব্যালেন্স</p>
+                <p class="font-mono font-extrabold text-base text-emerald-700 mt-0.5" id="hero-wallet-balance">৳0</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200/80">
+                <p class="text-[11px] text-slate-500">সরাসরি চেকআউট — নগদ</p>
+                <p class="font-bold text-sm text-rose-700 mt-1">Direct Checkout — Nagad</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Account & Wallet Status Strip -->
+    <section class="store-card rounded-2xl p-4 sm:px-6 mb-7 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div id="member-avatar-box" class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-slate-800 text-sm shrink-0">
+          S
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="member-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">
+              অ্যাকাউন্ট স্ট্যাটাস: গেস্ট
+            </span>
+            <span id="member-uid-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"></span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 mt-1">
+            <span id="member-display-name">SIF S TOP UP মেম্বার ওয়ালেট</span>
+            <span id="member-display-sub" class="text-xs font-normal text-slate-500 ml-1.5">
+              সাইন আপ বা লগইন করে তথ্য ও অর্ডার হিস্ট্রি গুছিয়ে রাখুন
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">
+          ওয়ালেট: <span class="font-mono text-emerald-700 text-sm" id="banner-wallet-balance">৳0</span>
+        </div>
+        <button
+          type="button"
+          onclick="openWalletModal()"
+          class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all"
+        >
+          + অ্যাড ওয়ালেট
+        </button>
+        <button
+          type="button"
+          onclick="openAuthModal('login')"
+          class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all"
+        >
+          লগইন
+        </button>
+        <button
+          type="button"
+          onclick="openAuthModal('signup')"
+          class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all"
+        >
+          সাইন আপ
+        </button>
+        <button
+          type="button"
+          onclick="openStatusModal()"
+          class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold transition-all"
+        >
+          অর্ডার হিস্ট্রি (<span id="member-order-count">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Storefront Grid: Left 15 Packages (7 cols) + Right Checkout Panel (5 cols) -->
+    <div id="packages-section" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <!-- Packages Catalog -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">EA Sports FC Mobile</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">টপ-আপ প্যাকেজসমূহ</h2>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+            <button
+              type="button"
+              data-filter="ALL"
+              onclick="setFilter('ALL')"
+              class="filter-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-900 text-white"
+            >
+              সব (15)
+            </button>
+            <button
+              type="button"
+              data-filter="FC"
+              onclick="setFilter('FC')"
+              class="filter-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-slate-900"
+            >
+              FC Points
+            </button>
+            <button
+              type="button"
+              data-filter="SILVER"
+              onclick="setFilter('SILVER')"
+              class="filter-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-slate-900"
+            >
+              Silver
+            </button>
+            <button
+              type="button"
+              data-filter="TOKEN"
+              onclick="setFilter('TOKEN')"
+              class="filter-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-slate-900"
+            >
+              Tokens / Passes
+            </button>
+          </div>
+        </div>
+
+        <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Checkout & Payment Card -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24">
+        <div class="store-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">চেকআউট</p>
+              <h2 class="text-xl font-extrabold text-slate-900">অর্ডার সামারি</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+              UID Delivery
+            </span>
+          </div>
+
+          <!-- Selected Package Box -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <span id="summary-category" class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block">FC Points Pack</span>
+              <h3 id="summary-pkg-name" class="font-extrabold text-base sm:text-lg text-slate-900 mt-0.5">100 FC Points</h3>
+              <p class="text-xs text-slate-600 mt-0.5">
+                রিজিয়ন: <strong id="summary-region" class="text-slate-900">BANGLADESH</strong>
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] text-slate-500 block">পরিশোধযোগ্য</span>
+              <span id="summary-price" class="font-mono font-extrabold text-xl sm:text-2xl text-slate-900">৳132</span>
+            </div>
+          </div>
+
+          <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-4" novalidate>
+            <!-- Server / Region Selector with Generous Spacing -->
+            <div>
+              <label class="block text-xs font-bold text-slate-800 mb-3">
+                সার্ভার / রিজিয়ন সিলেক্ট করুন <span class="text-rose-600">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" style="gap: 14px;">
+                <button
+                  type="button"
+                  data-region="BANGLADESH"
+                  onclick="selectRegion('BANGLADESH')"
+                  style="padding: 12px 14px;"
+                  class="region-btn rounded-2xl text-xs font-extrabold tracking-wide border transition-all bg-emerald-50 border-emerald-600 text-emerald-900 text-center"
+                >
+                  BANGLADESH
+                </button>
+                <button
+                  type="button"
+                  data-region="GLOBAL"
+                  onclick="selectRegion('GLOBAL')"
+                  style="padding: 12px 14px;"
+                  class="region-btn rounded-2xl text-xs font-extrabold tracking-wide border transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-400 text-center"
+                >
+                  GLOBAL
+                </button>
+                <button
+                  type="button"
+                  data-region="SINGAPORE"
+                  onclick="selectRegion('SINGAPORE')"
+                  style="padding: 12px 14px;"
+                  class="region-btn rounded-2xl text-xs font-extrabold tracking-wide border transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-400 text-center"
+                >
+                  SINGAPORE
+                </button>
+              </div>
+            </div>
+
+            <!-- Player UID -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="player-uid" class="block text-xs font-bold text-slate-800">
+                  FC Mobile Player UID <span class="text-rose-600">*</span>
+                </label>
+                <button
+                  type="button"
+                  onclick="toggleUidHelp()"
+                  class="text-xs font-bold text-emerald-700 hover:underline"
+                >
+                  UID কোথায় পাবেন?
+                </button>
+              </div>
+              <input
+                type="text"
+                id="player-uid"
+                name="playerUid"
+                placeholder="আপনার FC Mobile UID লিখুন (যেমন: 8492019482)"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all font-mono"
+              />
+              <div id="uid-help-box" class="hidden mt-2 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200 leading-relaxed">
+                EA Sports FC Mobile ওপেন করে <strong class="text-slate-900">Settings / Profile</strong> থেকে আপনার সঠিক <strong class="text-emerald-700">User ID / UID</strong> কপি করে এখানে পেস্ট করুন।
+              </div>
+              <p id="error-uid" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+            </div>
+
+            <!-- Payment Mode: Direct Checkout — Nagad OR Wallet Balance -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-xs font-bold text-slate-800">
+                  পেমেন্ট মাধ্যম <span class="text-rose-600">*</span>
+                </label>
+                <button
+                  type="button"
+                  onclick="openWalletModal()"
+                  class="text-xs font-bold text-emerald-700 hover:underline"
+                >
+                  + অ্যাড ওয়ালেট (bKash • Nagad • Upay • Rocket)
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 mb-3.5" style="gap: 12px;">
+                <button
+                  type="button"
+                  id="mode-btn-nagad"
+                  onclick="selectCheckoutMode('NAGAD_DIRECT')"
+                  class="p-3 rounded-2xl border text-left transition-all bg-rose-50 border-rose-500 text-slate-900"
+                >
+                  <span class="block text-xs font-extrabold text-rose-700">সরাসরি চেকআউট — নগদ</span>
+                  <span class="block text-[11px] text-slate-600 mt-0.5">Direct Checkout — Nagad</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="mode-btn-wallet"
+                  onclick="selectCheckoutMode('WALLET')"
+                  class="p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-400"
+                >
+                  <span class="block text-xs font-extrabold text-emerald-700">ওয়ালেট ব্যালেন্স</span>
+                  <span class="block text-[11px] text-slate-600 mt-0.5 font-mono" id="checkout-wallet-balance-hint">Bal: ৳0</span>
+                </button>
+              </div>
+
+              <!-- Direct Nagad Box -->
+              <div id="direct-nagad-panel" class="p-4 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-rose-800">
+                    সরাসরি চেকআউট — নগদ (DIRECT CHECKOUT — NAGAD)
+                  </span>
+                  <span class="text-xs font-bold text-slate-900">
+                    Amount: <strong id="nagad-box-amount" class="font-mono text-rose-700">৳132</strong>
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-white border border-rose-200/80">
+                  <span id="nagad-number-display" class="font-mono font-bold text-base sm:text-lg tracking-wider text-slate-900 select-all">
+                    01347865550
+                  </span>
+                  <button
+                    type="button"
+                    onclick="copyPaymentNumber()"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all active:scale-95 shrink-0"
+                  >
+                    <span id="copy-btn-text">কপি নম্বর</span>
+                  </button>
+                </div>
+
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  সরাসরি চেকআউটে <strong class="text-rose-700">নগদ (Nagad — 01347865550)</strong> Send Money করে পেমেন্ট করুন। অ্যাড মানি (Add Wallet) করলে <strong class="text-emerald-700">বিকাশ (bKash), নগদ (Nagad), উপায় (Upay) বা রকেট (Rocket)</strong> ব্যবহার করে ওয়ালেট থেকে প্যাকেজ টপ-আপ নিতে পারবেন।
+                </p>
+              </div>
+
+              <!-- Wallet Payment Panel -->
+              <div id="wallet-pay-panel" class="hidden p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-emerald-900">ওয়ালেট ব্যালেন্স পেমেন্ট (Wallet Top-Up)</span>
+                  <span class="font-mono font-extrabold text-base text-emerald-700" id="panel-wallet-balance">৳0</span>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  অ্যাড মানি (Add Wallet) থেকে বিকাশ (bKash), নগদ (Nagad), উপায় (Upay) বা রকেট (Rocket) দিয়ে ব্যালেন্স যুক্ত থাকলে সরাসরি ওয়ালেট থেকে প্যাকেজ টপ-আপ সম্পন্ন হবে।
+                </p>
+                <div id="wallet-insufficient-warning" class="hidden pt-1">
+                  <p class="text-xs text-rose-700 font-bold mb-2">এই প্যাকেজের জন্য আপনার ওয়ালেট ব্যালেন্স কম আছে।</p>
+                  <button
+                    type="button"
+                    onclick="openWalletModal()"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                  >
+                    বিকাশ / নগদ / উপায় / রকেট দিয়ে অ্যাড মানি করুন
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nagad Sender & TrxID Fields -->
+            <div id="nagad-tx-fields" class="space-y-3.5">
+              <div>
+                <label for="sender-number" class="block text-xs font-bold text-slate-800 mb-1.5">
+                  যে নগদ নম্বর থেকে টাকা পাঠিয়েছেন <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="sender-number"
+                  name="senderNumber"
+                  placeholder="01XXXXXXXXX"
+                  maxlength="15"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all font-mono"
+                />
+                <p id="error-sender" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+              </div>
+
+              <div>
+                <label for="trx-id" class="block text-xs font-bold text-slate-800 mb-1.5">
+                  Transaction ID (TrxID) <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="trx-id"
+                  name="trxId"
+                  placeholder="যেমন: 72A9XK81"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all font-mono uppercase"
+                />
+                <p id="error-trx" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+              </div>
+            </div>
+
+            <!-- Optional Email & Note -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="customer-email" class="block text-xs font-bold text-slate-700 mb-1">
+                  ইমেইল (ঐচ্ছিক)
+                </label>
+                <input
+                  type="email"
+                  id="customer-email"
+                  name="customerEmail"
+                  placeholder="name@example.com"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-slate-900 text-xs text-slate-900 placeholder-slate-400 outline-none"
+                />
+                <p id="error-email" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+              </div>
+
+              <div>
+                <label for="order-note" class="block text-xs font-bold text-slate-700 mb-1">
+                  নোট (ঐচ্ছিক)
+                </label>
+                <input
+                  type="text"
+                  id="order-note"
+                  name="orderNote"
+                  placeholder="ইন-গেম নাম বা নোট"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-slate-900 text-xs text-slate-900 placeholder-slate-400 outline-none"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="submit-order-btn"
+              class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm sm:text-base text-white bg-slate-900 hover:bg-slate-800 shadow-md transition-all active:scale-[0.99]"
+            >
+              অর্ডার কনফার্ম করুন
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Clean White Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-6 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-lg text-slate-900">SIF S TOP UP</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              FC MOBILE ONLY
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            EA Sports FC Mobile প্লেয়ারদের জন্য নির্ভরযোগ্য UID টপ-আপ স্টোর। যেকোনো সহায়তা বা অর্ডার আপডেটের জন্য যোগাযোগ করুন:
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-mono">
+            <a id="footer-email-link" href="mailto:sifstopup.sa3306081@gmail.com" class="text-emerald-700 font-bold hover:underline">
+              sifstopup.sa3306081@gmail.com
+            </a>
+            <a id="footer-tg-link" href="https://t.me/sifstopup" target="_blank" rel="noopener noreferrer" class="text-slate-700 font-bold hover:underline">
+              @sifstopup
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 flex flex-wrap items-center md:justify-end gap-2.5">
+          <button
+            type="button"
+            onclick="openWalletModal()"
+            class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all"
+          >
+            + অ্যাড ওয়ালেট
+          </button>
+          <button
+            type="button"
+            onclick="openAuthModal('signup')"
+            class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all"
+          >
+            সাইন আপ / লগইন
+          </button>
+          <button
+            type="button"
+            onclick="openCodeModal()"
+            class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-all"
+          >
+            View &amp; Copy Code
+          </button>
+          <button
+            type="button"
+            onclick="openAdminModal()"
+            class="px-4 py-2.5 rounded-xl text-xs font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-all"
+          >
+            Owner Config
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>© <span id="year-span"></span> SIF S TOP UP. সর্বস্বত্ব সংরক্ষিত।</p>
+        <p>দ্রুত ডেলিভারি • নিরাপদ লেনদেন • কাস্টমার সাপোর্ট</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ADD WALLET MODAL (bKash, Rocket, Upay, Nagad) -->
+  <div id="wallet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-storeFloat relative max-h-[92vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeWalletModal()"
+        aria-label="Close Wallet Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold"
+      >
+        ✕
+      </button>
+
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">অ্যাড মানি (Add Wallet)</span>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">ওয়ালেটে টাকা যুক্ত করুন</h3>
+      <p class="text-xs text-slate-600 mt-1">
+        অ্যাড মানি করলে <strong class="text-slate-900">বিকাশ (bKash), নগদ (Nagad), উপায় (Upay) বা রকেট (Rocket)</strong> ব্যবহার করে ওয়ালেটে টাকা যুক্ত করতে পারবেন এবং এরপর ওয়ালেট ব্যালেন্স থেকে FC Mobile প্যাকেজ টপ-আপ করতে পারবেন।
+      </p>
+
+      <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+        <div>
+          <span class="text-xs text-slate-500 block">বর্তমান ওয়ালেট ব্যালেন্স</span>
+          <span class="font-mono font-extrabold text-2xl text-emerald-700" id="modal-current-wallet-balance">৳0</span>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+          Wallet Ready
+        </span>
+      </div>
+
+      <form id="add-wallet-form" onsubmit="handleAddWalletSubmit(event)" class="mt-4 space-y-4" novalidate>
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-2">
+            ডিপোজিট মাধ্যম সিলেক্ট করুন <span class="text-rose-600">*</span>
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" style="gap: 10px;">
+            <button
+              type="button"
+              data-deposit-method="BKASH"
+              onclick="selectDepositMethod('BKASH')"
+              class="deposit-method-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all bg-slate-900 border-slate-900 text-white"
+            >
+              bKash
+            </button>
+            <button
+              type="button"
+              data-deposit-method="ROCKET"
+              onclick="selectDepositMethod('ROCKET')"
+              class="deposit-method-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-400"
+            >
+              Rocket
+            </button>
+            <button
+              type="button"
+              data-deposit-method="UPAY"
+              onclick="selectDepositMethod('UPAY')"
+              class="deposit-method-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-400"
+            >
+              Upay
+            </button>
+            <button
+              type="button"
+              data-deposit-method="NAGAD"
+              onclick="selectDepositMethod('NAGAD')"
+              class="deposit-method-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-400"
+            >
+              Nagad
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block" id="deposit-receiver-label">
+              BKASH PERSONAL (SEND MONEY)
+            </span>
+            <span class="font-mono font-bold text-base text-slate-900" id="deposit-receiver-number">01347865550</span>
+          </div>
+          <button
+            type="button"
+            onclick="copyDepositReceiverNumber()"
+            class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all"
+          >
+            কপি করুন
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-2">
+            টাকার পরিমাণ (BDT ৳) <span class="text-rose-600">*</span>
+          </label>
+          <div class="grid grid-cols-4 gap-2 mb-2.5">
+            <button type="button" onclick="setDepositAmount(150)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 font-mono">৳150</button>
+            <button type="button" onclick="setDepositAmount(300)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 font-mono">৳300</button>
+            <button type="button" onclick="setDepositAmount(700)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 font-mono">৳700</button>
+            <button type="button" onclick="setDepositAmount(1500)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 font-mono">৳1,500</button>
+          </div>
+          <input
+            type="number"
+            id="deposit-amount-input"
+            min="10"
+            value="150"
+            placeholder="টাকার পরিমাণ লিখুন"
+            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-emerald-600 text-sm text-slate-900 font-bold outline-none font-mono"
+          />
+          <p id="error-deposit-amount" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="deposit-sender-number" class="block text-xs font-bold text-slate-800 mb-1">
+              সেন্ডার নম্বর <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="tel"
+              id="deposit-sender-number"
+              placeholder="01XXXXXXXXX"
+              maxlength="15"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-emerald-600 text-sm text-slate-900 font-mono outline-none"
+            />
+            <p id="error-deposit-sender" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+          </div>
+          <div>
+            <label for="deposit-trx-id" class="block text-xs font-bold text-slate-800 mb-1">
+              Transaction ID (TrxID) <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="deposit-trx-id"
+              placeholder="যেমন: 9XK22LPQ"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-emerald-600 text-sm text-slate-900 font-mono uppercase outline-none"
+            />
+            <p id="error-deposit-trx" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-2xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-sm"
+        >
+          ওয়ালেটে টাকা যুক্ত করুন
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-slate-200">
+        <p class="text-xs font-bold text-slate-700 mb-2">সাম্প্রতিক ওয়ালেট লেনদেন</p>
+        <div id="wallet-history-list" class="space-y-2 max-h-40 overflow-y-auto pr-1 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGN UP / LOGIN MODAL -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-storeFloat relative max-h-[92vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeAuthModal()"
+        aria-label="Close Auth Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold"
+      >
+        ✕
+      </button>
+
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">SIF S TOP UP অ্যাকাউন্ট</span>
+      <h3 id="auth-modal-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">লগইন করুন</h3>
+      <p id="auth-modal-subtitle" class="text-xs text-slate-600 mt-1">
+        আপনার অ্যাকাউন্টে লগইন করুন অথবা নতুন সাইন আপ করে আপনার FC Mobile UID সংরক্ষণ করুন।
+      </p>
+
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200 mt-4">
+        <button
+          type="button"
+          id="auth-tab-login"
+          onclick="switchAuthTab('login')"
+          class="py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 text-white"
+        >
+          লগইন (Login)
+        </button>
+        <button
+          type="button"
+          id="auth-tab-signup"
+          onclick="switchAuthTab('signup')"
+          class="py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:text-slate-900"
+        >
+          সাইন আপ (Sign Up)
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" onsubmit="handleLoginSubmit(event)" class="mt-5 space-y-4" novalidate>
+        <div>
+          <label for="login-email" class="block text-xs font-bold text-slate-800 mb-1.5">ইমেইল অ্যাড্রেস <span class="text-rose-600">*</span></label>
+          <input type="email" id="login-email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-slate-900 text-sm text-slate-900 placeholder-slate-400 outline-none" />
+          <p id="error-login-email" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="login-password" class="block text-xs font-bold text-slate-800">পাসওয়ার্ড <span class="text-rose-600">*</span></label>
+            <button type="button" onclick="togglePasswordVisibility('login-password', 'login-pass-eye')" id="login-pass-eye" class="text-xs font-bold text-emerald-700 hover:underline">
+              দেখুন
+            </button>
+          </div>
+          <input type="password" id="login-password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-slate-900 text-sm text-slate-900 placeholder-slate-400 outline-none" />
+          <p id="error-login-password" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl font-bold text-sm text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-sm">
+          লগইন করুন
+        </button>
+        <p class="text-center text-xs text-slate-600">
+          নতুন ব্যবহারকারী? <button type="button" onclick="switchAuthTab('signup')" class="text-emerald-700 font-bold hover:underline">সাইন আপ করুন</button>
+        </p>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form" onsubmit="handleSignupSubmit(event)" class="hidden mt-5 space-y-3.5" novalidate>
+        <div>
+          <label for="signup-name" class="block text-xs font-bold text-slate-800 mb-1.5">আপনার নাম <span class="text-rose-600">*</span></label>
+          <input type="text" id="signup-name" placeholder="যেমন: Rakib Hasan" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-slate-900 text-sm text-slate-900 placeholder-slate-400 outline-none" />
+          <p id="error-signup-name" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="signup-email" class="block text-xs font-bold text-slate-800 mb-1.5">ইমেইল অ্যাড্রেস <span class="text-rose-600">*</span></label>
+            <input type="email" id="signup-email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-slate-900 text-sm text-slate-900 placeholder-slate-400 outline-none" />
+            <p id="error-signup-email" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+          </div>
+          <div>
+            <label for="signup-phone" class="block text-xs font-bold text-slate-800 mb-1.5">মোবাইল নম্বর (ঐচ্ছিক)</label>
+            <input type="tel" id="signup-phone" placeholder="01XXXXXXXXX" maxlength="15" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-slate-900 text-sm text-slate-900 font-mono placeholder-slate-400 outline-none" />
+          </div>
+        </div>
+        <div>
+          <label for="signup-uid" class="block text-xs font-bold text-slate-800 mb-1.5">ডিফল্ট FC Mobile UID (ঐচ্ছিক)</label>
+          <input type="text" id="signup-uid" placeholder="8492019482" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-slate-900 text-sm text-slate-900 font-mono placeholder-slate-400 outline-none" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="signup-password" class="block text-xs font-bold text-slate-800">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) <span class="text-rose-600">*</span></label>
+            <button type="button" onclick="togglePasswordVisibility('signup-password', 'signup-pass-eye')" id="signup-pass-eye" class="text-xs font-bold text-emerald-700 hover:underline">
+              দেখুন
+            </button>
+          </div>
+          <input type="password" id="signup-password" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-slate-900 text-sm text-slate-900 placeholder-slate-400 outline-none" />
+          <p id="error-signup-password" class="hidden mt-1 text-xs font-semibold text-rose-600"></p>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-sm">
+          সাইন আপ সম্পন্ন করুন
+        </button>
+        <p class="text-center text-xs text-slate-600">
+          আগেই অ্যাকাউন্ট আছে? <button type="button" onclick="switchAuthTab('login')" class="text-slate-900 font-bold hover:underline">লগইন করুন</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER RECEIPT MODAL -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-storeFloat relative">
+      <button
+        type="button"
+        onclick="closeReceiptModal()"
+        aria-label="Close Receipt Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold"
+      >
+        ✕
+      </button>
+
+      <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+        অর্ডার সম্পন্ন
+      </span>
+      <h3 class="text-xl font-extrabold text-slate-900 mt-2">FC MOBILE অর্ডার রিসিট</h3>
+      <p id="receipt-tg-status" class="text-xs text-slate-600 mt-0.5"></p>
+
+      <div id="receipt-details" class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs"></div>
+
+      <div class="mt-5 flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="copyReceiptSummary()"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all"
+        >
+          রিসিট কপি করুন
+        </button>
+        <button
+          type="button"
+          onclick="closeReceiptModal(); openStatusModal();"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all"
+        >
+          অর্ডার ট্র্যাক করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER HISTORY / TRACKING MODAL -->
+  <div id="status-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-xl rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-storeFloat relative max-h-[90vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeStatusModal()"
+        aria-label="Close Order Tracker Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold"
+      >
+        ✕
+      </button>
+
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">অর্ডার ট্র্যাকিং</span>
+      <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">অর্ডার স্ট্যাটাস ও হিস্ট্রি</h3>
+
+      <div class="mt-4 flex gap-2">
+        <input
+          type="text"
+          id="lookup-order-input"
+          placeholder="Order ID (যেমন: SIF-FC-48291) বা UID লিখুন"
+          class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-slate-900 text-sm text-slate-900 font-mono outline-none"
+        />
+        <button
+          type="button"
+          onclick="renderOrderHistory()"
+          class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all"
+        >
+          খুঁজুন
+        </button>
+      </div>
+
+      <div id="order-history-list" class="mt-4 space-y-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- OWNER CONFIG MODAL -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-2xl rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-storeFloat relative max-h-[92vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeAdminModal()"
+        aria-label="Close Owner Config Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold"
+      >
+        ✕
+      </button>
+
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Store Owner Controls</span>
+      <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">SIF S TOP UP CONFIGURATION</h3>
+      <p class="text-xs text-slate-600 mt-1">
+        Nagad নম্বর, Add-Wallet নম্বর, Telegram বট/ইউজারনেম, সাপোর্ট ইমেইল বা FC Mobile প্যাকেজের দাম আপডেট করুন।
+      </p>
+
+      <div class="mt-4 space-y-3.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">সরাসরি চেকআউট — নগদ নম্বর (01347865550)</label>
+            <input type="text" id="cfg-nagad" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 outline-none focus:border-slate-900 font-mono" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">অ্যাড মানি নম্বর (bKash / Nagad / Upay / Rocket)</label>
+            <input type="text" id="cfg-addwallet-no" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 outline-none focus:border-slate-900 font-mono" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">Support Email</label>
+            <input type="email" id="cfg-support-email" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 outline-none focus:border-slate-900 font-mono" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">Telegram Username</label>
+            <input type="text" id="cfg-tg-username" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 outline-none focus:border-slate-900 font-mono" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">Telegram Bot Token (Optional)</label>
+            <input type="text" id="cfg-bot-token" placeholder="123456:ABC-DEF..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 outline-none focus:border-slate-900 font-mono" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-1">Telegram Chat ID (Optional)</label>
+            <input type="text" id="cfg-chat-id" placeholder="-1001234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 outline-none focus:border-slate-900 font-mono" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-800 mb-2">FC Mobile Package Prices (BDT ৳)</label>
+          <div id="cfg-packages-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+          <button
+            type="button"
+            onclick="resetDefaultConfig()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-all"
+          >
+            Reset Defaults
+          </button>
+          <button
+            type="button"
+            onclick="saveAdminConfig()"
+            class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition-all"
+          >
+            Save Configuration
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW & COPY SOURCE CODE MODAL -->
+  <div id="code-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-4xl rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-storeFloat relative max-h-[90vh] flex flex-col">
+      <button
+        type="button"
+        onclick="closeCodeModal()"
+        aria-label="Close Source Code Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold"
+      >
+        ✕
+      </button>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pr-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Single-File HTML</span>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">SIF S TOP UP — SOURCE CODE</h3>
+        </div>
+        <button
+          type="button"
+          onclick="copyFullSourceCode()"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all active:scale-95"
+        >
+          <span id="copy-code-btn-label">Copy Full HTML Code</span>
+        </button>
+      </div>
+
+      <textarea
+        id="source-code-textarea"
+        readonly
+        class="mt-4 w-full flex-1 min-h-[340px] p-4 rounded-2xl bg-slate-950 border border-slate-800 text-emerald-200 font-mono text-xs leading-relaxed outline-none resize-none"
+      ></textarea>
+    </div>
+  </div>
+
+  <script>
+    // 15 Exclusive EA Sports FC Mobile Packages (Current Reduced Prices Intact)
+    const DEFAULT_PACKAGES = [
+      { id: 'fc-100', category: 'FC', variant: 'FC Points • Starter', name: '100 FC Points', price: 132, badge: 'POPULAR', desc: 'EA Sports FC Mobile UID-এ দ্রুত ডেলিভারি।' },
+      { id: 'fc-520', category: 'FC', variant: 'FC Points • Squad Boost', name: '520 FC Points', price: 665, badge: 'BEST VALUE', desc: 'স্কোয়াড আপগ্রেড ও প্যাক ওপেনিংয়ের জন্য উপযুক্ত।' },
+      { id: 'fc-1070', category: 'FC', variant: 'FC Points • Pro Pack', name: '1,070 FC Points', price: 1335, badge: '', desc: 'ইভেন্ট ও স্টোর অফারের জন্য ব্যালেন্সড বান্ডেল।' },
+      { id: 'fc-2200', category: 'FC', variant: 'FC Points • Elite Bundle', name: '2,200 FC Points', price: 2675, badge: 'HOT DEAL', desc: 'বড় প্রোমো ও ইভেন্টের জন্য জনপ্রিয় বান্ডেল।' },
+      { id: 'fc-4600', category: 'FC', variant: 'FC Points • Master Vault', name: '4,600 FC Points', price: 5495, badge: '', desc: 'কম্পিটিটিভ স্কোয়াডের জন্য প্রিমিয়াম FC Points প্যাক।' },
+      { id: 'fc-5750', category: 'FC', variant: 'FC Points • Champion Crate', name: '5,750 FC Points', price: 6795, badge: 'BEST VALUE', desc: 'দ্রুত UID প্রসেসিংসহ বড় FC Points প্যাক।' },
+      { id: 'fc-12000', category: 'FC', variant: 'FC Points • Legend Vault', name: '12,000 FC Points', price: 13185, badge: 'HOT DEAL', desc: 'সম্পূর্ণ ক্লাব বিল্ডের জন্য সর্বোচ্চ FC Points প্যাক।' },
+
+      { id: 'slv-39', category: 'SILVER', variant: 'Silver • Quick Top-Up', name: '39 Silver', price: 50, badge: '', desc: 'দ্রুত প্রয়োজনের জন্য ছোট Silver টপ-আপ।' },
+      { id: 'slv-129', category: 'SILVER', variant: 'Silver • Regular Pack', name: '129 Silver', price: 165, badge: 'POPULAR', desc: 'নিয়মিত প্লেয়ারদের জন্য জনপ্রিয় Silver প্যাক।' },
+      { id: 'slv-389', category: 'SILVER', variant: 'Silver • Plus Bundle', name: '389 Silver', price: 485, badge: '', desc: 'সরাসরি UID-এ দ্রুত Silver ডেলিভারি।' },
+      { id: 'slv-799', category: 'SILVER', variant: 'Silver • Pro Bundle', name: '799 Silver', price: 990, badge: 'BEST VALUE', desc: 'ইভেন্ট অগ্রগতির জন্য উচ্চ ভ্যালু Silver প্যাক।' },
+      { id: 'slv-1999', category: 'SILVER', variant: 'Silver • Ultra Vault', name: '1,999 Silver', price: 2615, badge: 'HOT DEAL', desc: 'বড় আপগ্রেডের জন্য সেরা Silver বান্ডেল।' },
+
+      { id: 'tok-starpass', category: 'TOKEN', variant: 'FC Token / Pass • Monthly', name: 'FC Star Pass', price: 1295, badge: 'POPULAR', desc: 'FC Mobile Star Pass রিওয়ার্ড আনলক করুন।' },
+      { id: 'tok-event-500', category: 'TOKEN', variant: 'FC Token / Pass • Event Token', name: '500 Event Tokens', price: 635, badge: '', desc: 'লিমিটেড-টাইম ইভেন্ট চ্যাপ্টারের জন্য টোকেন প্যাক।' },
+      { id: 'tok-vip-1200', category: 'TOKEN', variant: 'FC Token / Pass • VIP Bundle', name: '1,200 Promo Tokens', price: 1485, badge: 'HOT DEAL', desc: 'প্রায়োরিটি প্রসেসিংসহ বড় প্রোমো টোকেন প্যাক।' },
+    ];
+
+    const STORAGE_KEYS = {
+      CONFIG: 'sifs_fc_store_config_v9',
+      ORDERS: 'sifs_fc_store_orders_v9',
+      USERS: 'sifs_fc_store_users_v1',
+      SESSION: 'sifs_fc_store_session_v1',
+      WALLET_BAL: 'sifs_fc_wallet_balance_v1',
+      WALLET_TX: 'sifs_fc_wallet_transactions_v1',
+    };
+
+    let storeConfig = loadStoreConfig();
+    let activeFilter = 'ALL';
+    let selectedPackageId = 'fc-100';
+    let selectedRegion = 'BANGLADESH';
+    let checkoutMode = 'NAGAD_DIRECT';
+    let selectedDepositMethod = 'BKASH';
+    let lastReceiptOrderId = '';
+    let currentUser = loadSessionUser();
+    let walletBalance = loadWalletBalance();
+
+    function formatBDT(amount) {
+      const num = Number(amount) || 0;
+      return `৳${num.toLocaleString('en-US')}`;
+    }
+
+    function normalizeHandle(handle) {
+      if (!handle) return '@sifstopup';
+      const cleaned = handle.trim().replace(/^https?:\/\/t\.me\//i, '');
+      return cleaned.startsWith('@') ? cleaned : `@${cleaned}`;
+    }
+
+    function loadStoreConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.CONFIG) || localStorage.getItem('sifs_fc_store_config_v8');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.packages) && parsed.packages.length >= 15) {
+            return {
+              nagadNumber: parsed.nagadNumber || '01347865550',
+              addWalletNumber: parsed.addWalletNumber || parsed.nagadNumber || '01347865550',
+              supportEmail: parsed.supportEmail || 'sifstopup.sa3306081@gmail.com',
+              telegramUsername: normalizeHandle(parsed.telegramUsername || '@sifstopup'),
+              botToken: parsed.botToken || '',
+              chatId: parsed.chatId || '',
+              packages: parsed.packages,
+            };
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load config:', err);
+      }
+      return {
+        nagadNumber: '01347865550',
+        addWalletNumber: '01347865550',
+        supportEmail: 'sifstopup.sa3306081@gmail.com',
+        telegramUsername: '@sifstopup',
+        botToken: '',
+        chatId: '',
+        packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
+      };
+    }
+
+    function applyContactBranding() {
+      const emailLink = document.getElementById('footer-email-link');
+      const tgLink = document.getElementById('footer-tg-link');
+      const email = storeConfig.supportEmail || 'sifstopup.sa3306081@gmail.com';
+      const tgHandle = normalizeHandle(storeConfig.telegramUsername || '@sifstopup');
+      const tgClean = tgHandle.replace(/^@/, '');
+
+      if (emailLink) {
+        emailLink.textContent = email;
+        emailLink.href = `mailto:${email}`;
+      }
+      if (tgLink) {
+        tgLink.textContent = tgHandle;
+        tgLink.href = `https://t.me/${encodeURIComponent(tgClean)}`;
+      }
+    }
+
+    // Wallet Balance & Transactions
+    function loadWalletBalance() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.WALLET_BAL);
+        const val = raw ? parseFloat(raw) : 0;
+        return !isNaN(val) && val >= 0 ? Math.round(val) : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function saveWalletBalance(amount) {
+      walletBalance = Math.max(0, Math.round(Number(amount) || 0));
+      localStorage.setItem(STORAGE_KEYS.WALLET_BAL, String(walletBalance));
+      updateWalletDisplays();
+    }
+
+    function loadWalletTransactions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.WALLET_TX);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function recordWalletTransaction(tx) {
+      const list = loadWalletTransactions();
+      list.unshift(tx);
+      localStorage.setItem(STORAGE_KEYS.WALLET_TX, JSON.stringify(list.slice(0, 40)));
+      renderWalletHistory();
+    }
+
+    function updateWalletDisplays() {
+      const formatted = formatBDT(walletBalance);
+      const headerPill = document.getElementById('header-wallet-pill');
+      const heroBal = document.getElementById('hero-wallet-balance');
+      const bannerBal = document.getElementById('banner-wallet-balance');
+      const hintBal = document.getElementById('checkout-wallet-balance-hint');
+      const panelBal = document.getElementById('panel-wallet-balance');
+      const modalBal = document.getElementById('modal-current-wallet-balance');
+
+      if (headerPill) headerPill.textContent = formatted;
+      if (heroBal) heroBal.textContent = formatted;
+      if (bannerBal) bannerBal.textContent = formatted;
+      if (hintBal) hintBal.textContent = `Bal: ${formatted}`;
+      if (panelBal) panelBal.textContent = formatted;
+      if (modalBal) modalBal.textContent = formatted;
+
+      const pkg = storeConfig.packages.find((p) => p.id === selectedPackageId) || storeConfig.packages[0];
+      const warnEl = document.getElementById('wallet-insufficient-warning');
+      if (warnEl && pkg) {
+        if (checkoutMode === 'WALLET' && walletBalance < pkg.price) {
+          warnEl.classList.remove('hidden');
+        } else {
+          warnEl.classList.add('hidden');
+        }
+      }
+    }
+
+    // Auth & Session Helpers
+    function loadUsers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.USERS);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+    }
+
+    function loadSessionUser() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function setSessionUser(user) {
+      currentUser = user;
+      if (user) {
+        localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(user));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.SESSION);
+      }
+      renderAuthUI();
+    }
+
+    function renderAuthUI() {
+      const guestGroup = document.getElementById('header-guest-auth-group');
+      const userGroup = document.getElementById('header-user-auth-group');
+      const headerName = document.getElementById('header-auth-name');
+      const statusBadge = document.getElementById('member-status-badge');
+      const uidBadge = document.getElementById('member-uid-badge');
+      const avatarBox = document.getElementById('member-avatar-box');
+      const displayName = document.getElementById('member-display-name');
+      const displaySub = document.getElementById('member-display-sub');
+      const orderCountEl = document.getElementById('member-order-count');
+      const orders = loadOrders();
+
+      if (currentUser) {
+        if (guestGroup) guestGroup.classList.add('hidden');
+        if (userGroup) {
+          userGroup.classList.remove('hidden');
+          userGroup.classList.add('flex');
+        }
+        if (headerName) headerName.textContent = currentUser.name.split(' ')[0] || 'মেম্বার';
+        if (statusBadge) {
+          statusBadge.textContent = 'লগইন করা অ্যাকাউন্ট';
+          statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        }
+        if (uidBadge) {
+          if (currentUser.defaultUid) {
+            uidBadge.textContent = `UID: ${currentUser.defaultUid}`;
+            uidBadge.classList.remove('hidden');
+          } else {
+            uidBadge.classList.add('hidden');
+          }
+        }
+        if (avatarBox) avatarBox.textContent = (currentUser.name || 'M').charAt(0).toUpperCase();
+        if (displayName) displayName.textContent = currentUser.name;
+        if (displaySub) {
+          const info = [currentUser.email, currentUser.phone].filter(Boolean).join(' • ');
+          displaySub.textContent = `(${info})`;
+        }
+        const userOrders = orders.filter((o) => o.userEmail === currentUser.email);
+        if (orderCountEl) orderCountEl.textContent = String(userOrders.length);
+
+        const uidInput = document.getElementById('player-uid');
+        const emailInput = document.getElementById('customer-email');
+        if (uidInput && !uidInput.value && currentUser.defaultUid) uidInput.value = currentUser.defaultUid;
+        if (emailInput && !emailInput.value && currentUser.email) emailInput.value = currentUser.email;
+      } else {
+        if (guestGroup) guestGroup.classList.remove('hidden');
+        if (userGroup) {
+          userGroup.classList.add('hidden');
+          userGroup.classList.remove('flex');
+        }
+        if (statusBadge) {
+          statusBadge.textContent = 'অ্যাকাউন্ট স্ট্যাটাস: গেস্ট';
+          statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700';
+        }
+        if (uidBadge) uidBadge.classList.add('hidden');
+        if (avatarBox) avatarBox.textContent = 'S';
+        if (displayName) displayName.textContent = 'SIF S TOP UP মেম্বার ওয়ালেট';
+        if (displaySub) displaySub.textContent = 'সাইন আপ বা লগইন করে তথ্য ও অর্ডার হিস্ট্রি গুছিয়ে রাখুন';
+        if (orderCountEl) orderCountEl.textContent = String(orders.length);
+      }
+      updateWalletDisplays();
+    }
+
+    function togglePasswordVisibility(inputId, eyeBtnId) {
+      const input = document.getElementById(inputId);
+      const eyeBtn = document.getElementById(eyeBtnId);
+      if (!input) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      if (eyeBtn) eyeBtn.textContent = isHidden ? 'লুকান' : 'দেখুন';
+    }
+
+    function openAuthModal(tab = 'login') {
+      switchAuthTab(tab);
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const loginTab = document.getElementById('auth-tab-login');
+      const signupTab = document.getElementById('auth-tab-signup');
+      const heading = document.getElementById('auth-modal-heading');
+      const subtitle = document.getElementById('auth-modal-subtitle');
+
+      if (tab === 'signup') {
+        loginForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+        signupTab.className = 'py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 text-white';
+        loginTab.className = 'py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:text-slate-900';
+        if (heading) heading.textContent = 'নতুন অ্যাকাউন্ট সাইন আপ';
+        if (subtitle) subtitle.textContent = 'সাইন আপ করে আপনার ডিফল্ট FC Mobile UID ও তথ্য সেভ করে রাখুন।';
+      } else {
+        signupForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        loginTab.className = 'py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 text-white';
+        signupTab.className = 'py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:text-slate-900';
+        if (heading) heading.textContent = 'লগইন করুন';
+        if (subtitle) subtitle.textContent = 'আপনার অ্যাকাউন্টে লগইন করুন অথবা নতুন সাইন আপ করে আপনার FC Mobile UID সংরক্ষণ করুন।';
+      }
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('signup-name');
+      const emailEl = document.getElementById('signup-email');
+      const phoneEl = document.getElementById('signup-phone');
+      const uidEl = document.getElementById('signup-uid');
+      const passEl = document.getElementById('signup-password');
+
+      const errName = document.getElementById('error-signup-name');
+      const errEmail = document.getElementById('error-signup-email');
+      const errPass = document.getElementById('error-signup-password');
+      [errName, errEmail, errPass].forEach((el) => { el.textContent = ''; el.classList.add('hidden'); });
+
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim().toLowerCase();
+      const phone = phoneEl ? phoneEl.value.trim() : '';
+      const defaultUid = uidEl.value.trim();
+      const password = passEl.value;
+      let invalid = false;
+
+      if (name.length < 2) { errName.textContent = 'আপনার নাম লিখুন।'; errName.classList.remove('hidden'); invalid = true; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEmail.textContent = 'সঠিক ইমেইল দিন।'; errEmail.classList.remove('hidden'); invalid = true; }
+      if (password.length < 6) { errPass.textContent = 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।'; errPass.classList.remove('hidden'); invalid = true; }
+      if (invalid) return;
+
+      const users = loadUsers();
+      if (users.some((u) => u.email === email)) {
+        errEmail.textContent = 'এই ইমেইলে আগেই অ্যাকাউন্ট রয়েছে। লগইন করুন।';
+        errEmail.classList.remove('hidden');
+        return;
+      }
+
+      const newUser = { name, email, phone, defaultUid, password };
+      users.push(newUser);
+      saveUsers(users);
+      setSessionUser({ name, email, phone, defaultUid });
+      closeAuthModal();
+      showToast(`স্বাগতম, ${name}! আপনার অ্যাকাউন্ট তৈরি হয়েছে।`, 'success');
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const emailEl = document.getElementById('login-email');
+      const passEl = document.getElementById('login-password');
+      const errEmail = document.getElementById('error-login-email');
+      const errPass = document.getElementById('error-login-password');
+      [errEmail, errPass].forEach((el) => { el.textContent = ''; el.classList.add('hidden'); });
+
+      const email = emailEl.value.trim().toLowerCase();
+      const password = passEl.value;
+      if (!email) { errEmail.textContent = 'ইমেইল লিখুন।'; errEmail.classList.remove('hidden'); return; }
+      if (!password) { errPass.textContent = 'পাসওয়ার্ড লিখুন।'; errPass.classList.remove('hidden'); return; }
+
+      const users = loadUsers();
+      const found = users.find((u) => u.email === email && u.password === password);
+      if (!found) {
+        errPass.textContent = 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।';
+        errPass.classList.remove('hidden');
+        return;
+      }
+
+      setSessionUser({ name: found.name, email: found.email, phone: found.phone || '', defaultUid: found.defaultUid || '' });
+      closeAuthModal();
+      showToast(`স্বাগতম, ${found.name}! লগইন সম্পন্ন হয়েছে।`, 'success');
+    }
+
+    function handleLogout() {
+      setSessionUser(null);
+      showToast('লগআউট সম্পন্ন হয়েছে।', 'info');
+    }
+
+    // Packages Filter & Render
+    function setFilter(category) {
+      activeFilter = category;
+      document.querySelectorAll('.filter-tab').forEach((btn) => {
+        const isActive = btn.dataset.filter === category;
+        btn.className = isActive
+          ? 'filter-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-900 text-white'
+          : 'filter-tab px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-slate-900';
+      });
+      renderPackages();
+    }
+
+    function getCategoryStyle(category) {
+      if (category === 'FC') {
+        return {
+          badge: 'bg-amber-50 text-amber-800 border-amber-200',
+          selected: 'border-slate-900 ring-2 ring-slate-900/10 bg-white',
+          thumb: 'bg-amber-50 text-amber-800 border-amber-200',
+          code: 'FC',
+        };
+      }
+      if (category === 'SILVER') {
+        return {
+          badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          selected: 'border-emerald-600 ring-2 ring-emerald-600/15 bg-white',
+          thumb: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          code: 'SLV',
+        };
+      }
+      return {
+        badge: 'bg-sky-50 text-sky-800 border-sky-200',
+        selected: 'border-sky-600 ring-2 ring-sky-600/15 bg-white',
+        thumb: 'bg-sky-50 text-sky-800 border-sky-200',
+        code: 'TKN',
+      };
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById('packages-grid');
+      if (!grid) return;
+
+      const list = activeFilter === 'ALL'
+        ? storeConfig.packages
+        : storeConfig.packages.filter((p) => p.category === activeFilter);
+
+      grid.innerHTML = list.map((pkg) => {
+        const isSelected = pkg.id === selectedPackageId;
+        const st = getCategoryStyle(pkg.category);
+
+        return `
+          <div
+            role="button"
+            tabindex="0"
+            onclick="selectPackage('${pkg.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPackage('${pkg.id}');}"
+            class="store-card rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-3.5 ${isSelected ? st.selected : ''}"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl border flex items-center justify-center font-mono font-extrabold text-xs shrink-0 ${st.thumb}">
+                    ${st.code}
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-semibold text-slate-500 block">${pkg.variant || 'FC Mobile Pack'}</span>
+                    <h3 class="font-extrabold text-base text-slate-900 mt-0.5">${pkg.name}</h3>
+                  </div>
+                </div>
+                ${pkg.badge ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${st.badge}">${pkg.badge}</span>` : ''}
+              </div>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">${pkg.desc}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="font-mono font-extrabold text-lg text-slate-900">${formatBDT(pkg.price)}</span>
+              <span class="px-3 py-1 rounded-xl text-xs font-bold transition-all ${
+                isSelected
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-slate-100 text-slate-700'
+              }">
+                ${isSelected ? 'সিলেক্টেড' : 'সিলেক্ট'}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectPackage(pkgId) {
+      selectedPackageId = pkgId;
+      renderPackages();
+      updateCheckoutSummary();
+    }
+
+    function selectRegion(region) {
+      selectedRegion = region;
+      document.querySelectorAll('.region-btn').forEach((btn) => {
+        const active = btn.dataset.region === region;
+        btn.className = active
+          ? 'region-btn rounded-2xl text-xs font-extrabold tracking-wide border transition-all bg-emerald-50 border-emerald-600 text-emerald-900 text-center'
+          : 'region-btn rounded-2xl text-xs font-extrabold tracking-wide border transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-400 text-center';
+      });
+      document.getElementById('summary-region').textContent = region;
+    }
+
+    function selectCheckoutMode(mode) {
+      checkoutMode = mode;
+      const nagadBtn = document.getElementById('mode-btn-nagad');
+      const walletBtn = document.getElementById('mode-btn-wallet');
+      const nagadPanel = document.getElementById('direct-nagad-panel');
+      const walletPanel = document.getElementById('wallet-pay-panel');
+      const txFields = document.getElementById('nagad-tx-fields');
+
+      if (mode === 'WALLET') {
+        walletBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-emerald-50 border-emerald-600 text-slate-900';
+        nagadBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-400';
+        nagadPanel.classList.add('hidden');
+        walletPanel.classList.remove('hidden');
+        txFields.classList.add('hidden');
+      } else {
+        checkoutMode = 'NAGAD_DIRECT';
+        nagadBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-rose-50 border-rose-500 text-slate-900';
+        walletBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-400';
+        nagadPanel.classList.remove('hidden');
+        walletPanel.classList.add('hidden');
+        txFields.classList.remove('hidden');
+      }
+      updateWalletDisplays();
+    }
+
+    function updateCheckoutSummary() {
+      const pkg = storeConfig.packages.find((p) => p.id === selectedPackageId) || storeConfig.packages[0];
+      selectedPackageId = pkg.id;
+
+      const catLabel = pkg.category === 'FC' ? 'FC Points Pack' : pkg.category === 'SILVER' ? 'Silver Pack' : 'FC Token / Pass';
+      document.getElementById('summary-category').textContent = catLabel;
+      document.getElementById('summary-pkg-name').textContent = pkg.name;
+      document.getElementById('summary-price').textContent = formatBDT(pkg.price);
+      document.getElementById('nagad-box-amount').textContent = formatBDT(pkg.price);
+      document.getElementById('nagad-number-display').textContent = storeConfig.nagadNumber || '01347865550';
+      updateWalletDisplays();
+      applyContactBranding();
+    }
+
+    function toggleUidHelp() {
+      const box = document.getElementById('uid-help-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || `কপি হয়েছে: ${text}`, 'success');
+      } catch {
+        showToast('কপি করা সম্ভব হয়নি।', 'error');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function copyPaymentNumber() {
+      const num = document.getElementById('nagad-number-display').textContent.trim();
+      copyTextToClipboard(num, `Nagad নম্বর ${num} কপি করা হয়েছে!`);
+      const btnText = document.getElementById('copy-btn-text');
+      if (btnText) {
+        btnText.textContent = 'কপি হয়েছে';
+        setTimeout(() => { btnText.textContent = 'কপি নম্বর'; }, 1600);
+      }
+    }
+
+    // Add Wallet Modal Logic
+    function openWalletModal() {
+      selectDepositMethod(selectedDepositMethod);
+      renderWalletHistory();
+      updateWalletDisplays();
+      const modal = document.getElementById('wallet-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWalletModal() {
+      const modal = document.getElementById('wallet-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectDepositMethod(method) {
+      selectedDepositMethod = method;
+      document.querySelectorAll('.deposit-method-btn').forEach((btn) => {
+        const active = btn.dataset.depositMethod === method;
+        btn.className = active
+          ? 'deposit-method-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all bg-slate-900 border-slate-900 text-white'
+          : 'deposit-method-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all bg-white border-slate-200 text-slate-700 hover:border-slate-400';
+      });
+      document.getElementById('deposit-receiver-label').textContent = `${method} PERSONAL (SEND MONEY)`;
+      document.getElementById('deposit-receiver-number').textContent = storeConfig.addWalletNumber || storeConfig.nagadNumber || '01347865550';
+    }
+
+    function setDepositAmount(amount) {
+      const inp = document.getElementById('deposit-amount-input');
+      if (inp) inp.value = String(amount);
+    }
+
+    function copyDepositReceiverNumber() {
+      const num = document.getElementById('deposit-receiver-number').textContent.trim();
+      copyTextToClipboard(num, `${selectedDepositMethod} নম্বর ${num} কপি করা হয়েছে!`);
+    }
+
+    async function handleAddWalletSubmit(e) {
+      e.preventDefault();
+      const amtEl = document.getElementById('deposit-amount-input');
+      const senderEl = document.getElementById('deposit-sender-number');
+      const trxEl = document.getElementById('deposit-trx-id');
+      const errAmt = document.getElementById('error-deposit-amount');
+      const errSender = document.getElementById('error-deposit-sender');
+      const errTrx = document.getElementById('error-deposit-trx');
+
+      [errAmt, errSender, errTrx].forEach((el) => { el.textContent = ''; el.classList.add('hidden'); });
+
+      const amount = parseInt(amtEl.value, 10);
+      const senderNumber = senderEl.value.trim();
+      const trxId = trxEl.value.trim().toUpperCase();
+      let invalid = false;
+
+      if (isNaN(amount) || amount < 10) {
+        errAmt.textContent = 'সর্বনিম্ন ৳10 টাকা অ্যাড মানি করুন।';
+        errAmt.classList.remove('hidden');
+        invalid = true;
+      }
+      if (!/^01[3-9]\d{8}$/.test(senderNumber)) {
+        errSender.textContent = 'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01XXXXXXXXX)।';
+        errSender.classList.remove('hidden');
+        invalid = true;
+      }
+      if (!trxId || trxId.length < 4) {
+        errTrx.textContent = 'সঠিক Transaction ID (TrxID) দিন।';
+        errTrx.classList.remove('hidden');
+        invalid = true;
+      }
+      if (invalid) return;
+
+      const txId = `WLT-${Math.floor(10000 + Math.random() * 90000)}`;
+      const createdAt = new Date().toLocaleString('en-BD', { dateStyle: 'medium', timeStyle: 'short' });
+      saveWalletBalance(walletBalance + amount);
+
+      recordWalletTransaction({
+        id: txId,
+        type: 'CREDIT',
+        method: selectedDepositMethod,
+        amount,
+        senderNumber,
+        trxId,
+        createdAt,
+      });
+
+      if (storeConfig.botToken && storeConfig.chatId) {
+        const msg = [
+          `💰 *WALLET ADD MONEY — SIF S TOP UP*`,
+          `🆔 *TxID:* \`${txId}\``,
+          `💳 *Method:* ${selectedDepositMethod}`,
+          `💵 *Amount:* ${formatBDT(amount)}`,
+          `📱 *Sender:* \`${senderNumber}\``,
+          `🧾 *Gateway TrxID:* \`${trxId}\``,
+        ].join('\n');
+        try {
+          await fetch(`https://api.telegram.org/bot${encodeURIComponent(storeConfig.botToken)}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: storeConfig.chatId, text: msg, parse_mode: 'Markdown' }),
+          });
+        } catch (err) {
+          console.warn('Telegram wallet alert skipped:', err);
+        }
+      }
+
+      trxEl.value = '';
+      renderWalletHistory();
+      showToast(`${formatBDT(amount)} ওয়ালেটে যুক্ত হয়েছে (${selectedDepositMethod})!`, 'success');
+    }
+
+    function renderWalletHistory() {
+      const box = document.getElementById('wallet-history-list');
+      if (!box) return;
+      const txs = loadWalletTransactions();
+      if (!txs.length) {
+        box.innerHTML = `<p class="text-slate-500">এখনো কোনো ওয়ালেট লেনদেন করা হয়নি।</p>`;
+        return;
+      }
+      box.innerHTML = txs.slice(0, 6).map((tx) => {
+        const isCredit = tx.type === 'CREDIT';
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <span class="font-mono font-bold text-slate-900">${tx.method || 'WALLET'}</span>
+              <span class="text-slate-500 ml-1.5 font-mono">${tx.trxId || tx.id}</span>
+              <span class="block text-[10px] text-slate-500">${tx.createdAt}</span>
+            </div>
+            <span class="font-mono font-extrabold ${isCredit ? 'text-emerald-700' : 'text-rose-700'}">
+              ${isCredit ? '+' : '-'}${formatBDT(tx.amount)}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Order Submission & Telegram Notification
+    function clearFieldErrors() {
+      ['error-uid', 'error-sender', 'error-trx', 'error-email'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = '';
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    function showFieldError(id, msg) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+    }
+
+    function generateOrderId() {
+      const randomNum = Math.floor(10000 + Math.random() * 90000);
+      return `SIF-FC-${randomNum}`;
+    }
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ORDERS) || localStorage.getItem('sifs_fc_store_orders_v8');
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrder(order) {
+      const orders = loadOrders();
+      orders.unshift(order);
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders.slice(0, 100)));
+      renderAuthUI();
+    }
+
+    async function sendTelegramNotification(order) {
+      if (!storeConfig.botToken || !storeConfig.chatId) return false;
+      const lines = [
+        `⚽ *NEW FC MOBILE ORDER — SIF S TOP UP*`,
+        `🆔 *Order ID:* \`${order.orderId}\``,
+        `📦 *Package:* ${order.packageName} (${formatBDT(order.amount)})`,
+        `🌍 *Region:* ${order.region}`,
+        `💳 *Method:* ${order.wallet}`,
+        `🎮 *Player UID:* \`${order.uid}\``,
+        `📱 *Sender:* \`${order.senderNumber}\``,
+        `🧾 *TrxID:* \`${order.trxId}\``,
+      ];
+      if (order.email) lines.push(`✉️ *Email:* ${order.email}`);
+      if (order.note) lines.push(`📝 *Note:* ${order.note}`);
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(storeConfig.botToken)}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: storeConfig.chatId,
+            text: lines.join('\n'),
+            parse_mode: 'Markdown',
+          }),
+        });
+        return res.ok;
+      } catch (err) {
+        console.warn('Telegram send failed:', err);
+        return false;
+      }
+    }
+
+    async function handleOrderSubmit(event) {
+      event.preventDefault();
+      clearFieldErrors();
+
+      const uid = document.getElementById('player-uid').value.trim();
+      const email = document.getElementById('customer-email').value.trim();
+      const note = document.getElementById('order-note').value.trim();
+      const pkg = storeConfig.packages.find((p) => p.id === selectedPackageId) || storeConfig.packages[0];
+
+      let senderNumber = '';
+      let trxId = '';
+      let hasError = false;
+
+      if (!uid || uid.length < 4) {
+        showFieldError('error-uid', 'সঠিক FC Mobile Player UID লিখুন।');
+        hasError = true;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFieldError('error-email', 'সঠিক ইমেইল অ্যাড্রেস দিন অথবা খালি রাখুন।');
+        hasError = true;
+      }
+
+      if (checkoutMode === 'WALLET') {
+        if (walletBalance < pkg.price) {
+          showToast(`ওয়ালেট ব্যালেন্স কম! প্রয়োজন ${formatBDT(pkg.price)}, আছে ${formatBDT(walletBalance)}।`, 'error');
+          openWalletModal();
+          return;
+        }
+        senderNumber = currentUser ? currentUser.email : 'WALLET-USER';
+        trxId = `WALLET-${Date.now().toString().slice(-6)}`;
+      } else {
+        senderNumber = document.getElementById('sender-number').value.trim();
+        trxId = document.getElementById('trx-id').value.trim().toUpperCase();
+        if (!/^01[3-9]\d{8}$/.test(senderNumber)) {
+          showFieldError('error-sender', 'সঠিক ১১ ডিজিটের নগদ নম্বর দিন (01XXXXXXXXX)।');
+          hasError = true;
+        }
+        if (!trxId || trxId.length < 5) {
+          showFieldError('error-trx', 'সঠিক Transaction ID (TrxID) দিন।');
+          hasError = true;
+        }
+      }
+
+      if (hasError) {
+        showToast('দয়া করে প্রয়োজনীয় তথ্যগুলো সঠিকভাবে পূরণ করুন।', 'error');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submit-order-btn');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-70');
+
+      const paidViaWallet = checkoutMode === 'WALLET';
+      if (paidViaWallet) {
+        saveWalletBalance(walletBalance - pkg.price);
+        recordWalletTransaction({
+          id: `ORD-${Math.floor(10000 + Math.random() * 90000)}`,
+          type: 'DEBIT',
+          method: 'WALLET TOP-UP',
+          amount: pkg.price,
+          senderNumber: uid,
+          trxId,
+          createdAt: new Date().toLocaleString('en-BD', { dateStyle: 'medium', timeStyle: 'short' }),
+        });
+      }
+
+      const order = {
+        orderId: generateOrderId(),
+        game: 'EA Sports FC Mobile',
+        packageName: pkg.name,
+        amount: pkg.price,
+        region: selectedRegion,
+        wallet: paidViaWallet ? 'WALLET BALANCE' : 'সরাসরি চেকআউট — নগদ (NAGAD)',
+        uid,
+        senderNumber,
+        trxId,
+        email,
+        note,
+        userEmail: currentUser ? currentUser.email : '',
+        status: paidViaWallet ? 'ওয়ালেট ব্যালেন্স থেকে টপ-আপ প্রসেসিং চলছে' : 'সরাসরি চেকআউট — নগদ পেমেন্ট যাচাই চলছে (১–২ মিনিট)',
+        createdAt: new Date().toLocaleString('en-BD', { dateStyle: 'medium', timeStyle: 'short' }),
+      };
+
+      saveOrder(order);
+      const tgSent = await sendTelegramNotification(order);
+
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-70');
+
+      lastReceiptOrderId = order.orderId;
+      openReceiptModal(order, tgSent);
+      if (!paidViaWallet) {
+        document.getElementById('trx-id').value = '';
+      }
+      document.getElementById('order-note').value = '';
+      showToast(`অর্ডার ${order.orderId} সফলভাবে জমা হয়েছে!`, 'success');
+    }
+
+    function openReceiptModal(order, tgSent) {
+      const modal = document.getElementById('receipt-modal');
+      const tgStatus = document.getElementById('receipt-tg-status');
+      const details = document.getElementById('receipt-details');
+
+      tgStatus.textContent = tgSent
+        ? 'টেলিগ্রাম নোটিফিকেশন পাঠানো হয়েছে। ১–২ মিনিটের মধ্যে ডেলিভারি হবে।'
+        : `সাপোর্ট: ${storeConfig.supportEmail || 'sifstopup.sa3306081@gmail.com'} • ${normalizeHandle(storeConfig.telegramUsername)}`;
+
+      details.innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-500">Order ID:</span><span class="font-mono font-bold text-slate-900">${order.orderId}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">প্যাকেজ:</span><span class="font-bold text-slate-900">${order.packageName}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">পরিমাণ:</span><span class="font-mono font-bold text-emerald-700">${formatBDT(order.amount)}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">রিজিয়ন:</span><span class="font-bold text-slate-900">${order.region}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Player UID:</span><span class="font-mono text-slate-900">${order.uid}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">পেমেন্ট:</span><span class="font-bold text-slate-900">${order.wallet}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">TrxID:</span><span class="font-mono text-slate-800">${order.trxId}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">স্ট্যাটাস:</span><span class="font-bold text-emerald-700">${order.status}</span></div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyReceiptSummary() {
+      const orders = loadOrders();
+      const order = orders.find((o) => o.orderId === lastReceiptOrderId) || orders[0];
+      if (!order) return;
+      const text = `SIF S TOP UP Receipt\nOrder ID: ${order.orderId}\nPackage: ${order.packageName} (${formatBDT(order.amount)})\nRegion: ${order.region}\nUID: ${order.uid}\nPayment: ${order.wallet}\nTrxID: ${order.trxId}`;
+      copyTextToClipboard(text, 'রিসিট কপি করা হয়েছে!');
+    }
+
+    function openStatusModal() {
+      const modal = document.getElementById('status-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderOrderHistory();
+    }
+
+    function closeStatusModal() {
+      const modal = document.getElementById('status-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderOrderHistory() {
+      const box = document.getElementById('order-history-list');
+      const query = (document.getElementById('lookup-order-input')?.value || '').trim().toLowerCase();
+      const orders = loadOrders();
+
+      const filtered = query
+        ? orders.filter((o) =>
+            o.orderId.toLowerCase().includes(query) ||
+            o.uid.toLowerCase().includes(query) ||
+            (o.trxId && o.trxId.toLowerCase().includes(query))
+          )
+        : orders;
+
+      if (!filtered.length) {
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-600">কোনো অর্ডার পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.slice(0, 12).map((o) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono font-bold text-slate-900">${o.orderId}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${o.status}</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-900 font-bold">
+            <span>${o.packageName} (${o.region})</span>
+            <span class="font-mono text-emerald-700">${formatBDT(o.amount)}</span>
+          </div>
+          <div class="text-slate-500 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/80">
+            <span>UID: <strong class="font-mono text-slate-800">${o.uid}</strong> • ${o.wallet}</span>
+            <span>${o.createdAt}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Owner Config Modal
+    function openAdminModal() {
+      document.getElementById('cfg-nagad').value = storeConfig.nagadNumber;
+      document.getElementById('cfg-addwallet-no').value = storeConfig.addWalletNumber || storeConfig.nagadNumber || '01347865550';
+      document.getElementById('cfg-support-email').value = storeConfig.supportEmail || 'sifstopup.sa3306081@gmail.com';
+      document.getElementById('cfg-tg-username').value = storeConfig.telegramUsername || '@sifstopup';
+      document.getElementById('cfg-bot-token').value = storeConfig.botToken || '';
+      document.getElementById('cfg-chat-id').value = storeConfig.chatId || '';
+
+      const pkgList = document.getElementById('cfg-packages-list');
+      pkgList.innerHTML = storeConfig.packages.map((p) => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <span class="text-slate-800 font-semibold truncate">${p.name}</span>
+          <input
+            type="number"
+            data-pkg-price-id="${p.id}"
+            value="${p.price}"
+            min="1"
+            class="w-24 px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-right font-mono text-slate-900 font-bold outline-none"
+          />
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveAdminConfig() {
+      const newNagad = document.getElementById('cfg-nagad').value.trim();
+      const newAddWalletNo = document.getElementById('cfg-addwallet-no').value.trim();
+      const newSupportEmail = document.getElementById('cfg-support-email').value.trim();
+      const newTgUsername = normalizeHandle(document.getElementById('cfg-tg-username').value.trim());
+      const newBotToken = document.getElementById('cfg-bot-token').value.trim();
+      const newChatId = document.getElementById('cfg-chat-id').value.trim();
+
+      if (newNagad) storeConfig.nagadNumber = newNagad;
+      if (newAddWalletNo) storeConfig.addWalletNumber = newAddWalletNo;
+      if (newSupportEmail) storeConfig.supportEmail = newSupportEmail;
+      storeConfig.telegramUsername = newTgUsername;
+      storeConfig.botToken = newBotToken;
+      storeConfig.chatId = newChatId;
+
+      document.querySelectorAll('[data-pkg-price-id]').forEach((inp) => {
+        const id = inp.getAttribute('data-pkg-price-id');
+        const val = parseInt(inp.value, 10);
+        const target = storeConfig.packages.find((x) => x.id === id);
+        if (target && !isNaN(val) && val > 0) {
+          target.price = val;
+        }
+      });
+
+      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(storeConfig));
+      renderPackages();
+      selectDepositMethod(selectedDepositMethod);
+      updateCheckoutSummary();
+      closeAdminModal();
+      showToast('স্টোর কনফিগারেশন ও FC Mobile প্রাইস সেভ হয়েছে!', 'success');
+    }
+
+    function resetDefaultConfig() {
+      storeConfig = {
+        nagadNumber: '01347865550',
+        addWalletNumber: '01347865550',
+        supportEmail: 'sifstopup.sa3306081@gmail.com',
+        telegramUsername: '@sifstopup',
+        botToken: '',
+        chatId: '',
+        packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
+      };
+      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(storeConfig));
+      openAdminModal();
+      renderPackages();
+      selectDepositMethod(selectedDepositMethod);
+      updateCheckoutSummary();
+      showToast('ডিফল্ট FC Mobile রেট রিস্টোর করা হয়েছে।', 'info');
+    }
+
+    // View & Copy Full HTML Code Modal
+    function openCodeModal() {
+      const textarea = document.getElementById('source-code-textarea');
+      if (textarea) {
+        textarea.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      }
+      const modal = document.getElementById('code-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCodeModal() {
+      const modal = document.getElementById('code-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyFullSourceCode() {
+      const textarea = document.getElementById('source-code-textarea');
+      const fullCode = textarea && textarea.value ? textarea.value : ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+      copyTextToClipboard(fullCode, 'সম্পূর্ণ HTML কোড কপি হয়েছে!');
+      const lbl = document.getElementById('copy-code-btn-label');
+      if (lbl) {
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { lbl.textContent = 'Copy Full HTML Code'; }, 1600);
+      }
+    }
+
+    // Toast Notification
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const styleMap = {
+        success: 'border-emerald-300 bg-emerald-50 text-emerald-900',
+        error: 'border-rose-300 bg-rose-50 text-rose-900',
+        info: 'border-slate-300 bg-white text-slate-900',
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-storeFloat text-xs font-bold flex items-center justify-between gap-3 transition-all ${styleMap[type] || styleMap.info}`;
+      toast.innerHTML = `<span>${message}</span><button type="button" onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100">✕</button>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 3400);
+    }
+
+    // Initialize Storefront
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year-span').textContent = new Date().getFullYear();
+      renderPackages();
+      selectCheckoutMode(checkoutMode);
+      updateCheckoutSummary();
+      renderAuthUI();
+    });
+  </script>
+</body>
+</html>
