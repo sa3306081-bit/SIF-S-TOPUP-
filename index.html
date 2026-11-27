@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="bn" class="scroll-smooth">
 <head>
@@ -96,6 +97,16 @@
 
       <!-- Top Right Navigation & Prominent Login / Sign Up -->
       <nav class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          type="button"
+          onclick="openWalletModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition-all active:scale-95"
+        >
+          <span>ওয়ালেট</span>
+          <span class="font-mono font-extrabold text-slate-900" id="header-wallet-pill">৳0</span>
+        </button>
+
+        <button
           type="button"
           onclick="openStatusModal()"
           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold transition-all"
@@ -182,7 +193,16 @@
               class="px-5 py-2.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-sm font-bold transition-all active:scale-95"
             >
               লগইন করুন (Login)
-            </button> 
+            </button>
+
+            <button
+              type="button"
+              onclick="openWalletModal()"
+              class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
+            >
+              + অ্যাড ওয়ালেট (Add Wallet)
+            </button>
+
             <a
               href="#packages-section"
               class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs sm:text-sm font-bold transition-all"
@@ -2170,3 +2190,4 @@
   </script>
 </body>
 </html>
+```
